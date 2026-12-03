@@ -41,4 +41,35 @@ inputs:
   - key: files
     type: files
     required: false
-    summary: Empatica E4 recorder files. Connect exports or headered research CSVs.
+    summary: Empatica E4 recorder files. E4 Connect session exports (ACC.csv, EDA.csv, HR.csv…) or headered research CSVs. The E4 was discontinued in 2025; for an EmbracePlus Cloud download, choose Empatica EmbracePlus.
+    # Select importer suggests this importer for dropped files that match (w4h-app importerDetect.js).
+    # The importer still checks the files itself (mapping.check_recognized).
+    keywords: [e4, empatica e4]
+    detect:
+      - ACC.csv
+      - BVP.csv
+      - EDA.csv
+      - HR.csv
+      - IBI.csv
+      - TEMP.csv
+      - info.txt
+      - tags.csv
+    detect_headers:
+      - id,datetime,hr
+      - id,datetime,eda
+      - id,datetime,temp
+      - id,datetime,bvp
+      - id,datetime,ibi
+      - id,datetime,x,y,z
+      - person_ID,acc_x,eda
+      - timestamp,hr
+      - timestamp,eda
+      - timestamp,temp
+      - timestamp,bvp
+      - timestamp,ibi
+      - timestamp,x,y,z
+    # Shown when files are dropped: what is not loaded, and why, in plain words.
+    ignored_files:
+      - match: info.txt
+        label: Session details (info.txt)
+        why: E4 Connect's description of the session (device and start time), not measurements.
